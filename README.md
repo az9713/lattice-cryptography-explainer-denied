@@ -1,6 +1,6 @@
 # Lattice cryptography explainer: stopped
 
-**Live page:** https://az9713.github.io/lattice-cryptography-explainer-stopped/
+**Live page:** https://az9713.github.io/lattice-cryptography-explainer-denied/
 
 This repository records a Claude Code session that did not finish. The task was to explain Anthropic's lattice-cryptography papers of November 2026. A safety classifier stopped the work, and no explainer page was written.
 
@@ -14,14 +14,14 @@ This repository records a Claude Code session that did not finish. The task was 
 
 | Source | Author | Length |
 |---|---|---|
-| *Galactic quasi-polynomial quantum algorithms for integral and module lattices* (`01-quasi-polynomial-quantum-algorithms.pdf`) | Anthropic, November 2026 | 283 pages |
-| *Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP* (`02-search-svp-to-sis-and-lwe.pdf`) | Anthropic, November 2026 | 114 pages |
-| *A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates* (`03-converse-of-the-dual-attack.pdf`) | Anthropic, November 2026 | 95 pages |
-| *Public-key encryption from GapSVP within Õ(n), classically: an adaptive reduction to decision LWE in dimension kn with exponential modulus* (`04-pke-from-gapsvp-classical.pdf`) | Anthropic, November 2026 | 49 pages |
+| *Galactic quasi-polynomial quantum algorithms for integral and module lattices* ([`01-quasi-polynomial-quantum-algorithms.pdf`](https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)) | Anthropic, November 2026 | 283 pages |
+| *Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP* ([`02-search-svp-to-sis-and-lwe.pdf`](https://github.com/anthropics/formal-math/blob/main/lattices/papers/02-search-svp-to-sis-and-lwe.pdf)) | Anthropic, November 2026 | 114 pages |
+| *A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates* ([`03-converse-of-the-dual-attack.pdf`](https://github.com/anthropics/formal-math/blob/main/lattices/papers/03-converse-of-the-dual-attack.pdf)) | Anthropic, November 2026 | 95 pages |
+| *Public-key encryption from GapSVP within Õ(n), classically: an adaptive reduction to decision LWE in dimension kn with exponential modulus* ([`04-pke-from-gapsvp-classical.pdf`](https://github.com/anthropics/formal-math/blob/main/lattices/papers/04-pke-from-gapsvp-classical.pdf)) | Anthropic, November 2026 | 49 pages |
 | *Initial Assessment of Anthropic's Findings on Lattice Cryptography*: [cirg.org/statements/1/](https://cirg.org/statements/1/) | Cryptography Incident Review Group, 2026-11-30 | 1 web page |
 | Announcement post on X: [x.com/AnthropicAI/status/2127538548119339339](https://x.com/AnthropicAI/status/2127538548119339339) | Anthropic, 2026-11-30 | 1 post and 1 screenshot |
 
-The post on X gives the location of the four papers: [github.com/anthropics/formal-math/tree/main/lattices](https://github.com/anthropics/formal-math/tree/main/lattices). The source files are not copied into this repository.
+The four papers are in the folder `lattices/papers` of [github.com/anthropics/formal-math/tree/main/lattices](https://github.com/anthropics/formal-math/tree/main/lattices). The source files are not copied into this repository.
 
 ## Done and not done
 
@@ -41,4 +41,4 @@ A safety classifier stopped the model's response while it was writing the first 
 
 ![Terminal output of the session: the status reply. The "Why the work stopped" paragraph is marked with a red box.](safety_classifier.png)
 
-The [live page](https://az9713.github.io/lattice-cryptography-explainer-stopped/) has the full status report.
+The [live page](https://az9713.github.io/lattice-cryptography-explainer-denied/) has the full status report.

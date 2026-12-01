@@ -29,11 +29,25 @@
   .no{ color:var(--acc); font-weight:600; white-space:nowrap; }
   li{ margin:.35rem 0; }
   img{ max-width:100%; height:auto; border:1px solid var(--line); border-radius:4px; }
+  .tabs{ display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 1.6rem; border-bottom:1px solid var(--line); }
+  .tabs a{ padding:.55rem .9rem; color:var(--muted); text-decoration:none; font-weight:600; font-size:.95rem;
+    border:1px solid transparent; border-bottom:none; border-radius:4px 4px 0 0; margin-bottom:-1px; }
+  .tabs a:hover{ color:var(--text); }
+  .tabs a[aria-selected="true"]{ color:var(--text); border-color:var(--line); background:var(--bg); }
+  .tabs a:focus-visible{ outline:2px solid var(--acc); outline-offset:2px; }
+  .srcbox{ border:1px solid var(--line); border-radius:4px; padding:.7rem 1rem; background:var(--card); }
+  .srcbox p{ margin:.2rem 0; }
 </style>
 </head>
 <body>
 <main>
 <h1>Lattice Explainer Status</h1>
+<nav class="tabs" role="tablist" aria-label="Page sections">
+  <a href="#status" id="tab-status" role="tab" aria-controls="status">Session status</a>
+  <a href="#a16z" id="tab-a16z" role="tab" aria-controls="a16z">a16z article: lattice proofs and Jolt</a>
+</nav>
+
+<section id="status" role="tabpanel" aria-labelledby="tab-status">
 <p class="sub">Session report, 2026-11-30. Claude Code session; models Claude Fable 5.2, then Claude Opus 5.5.</p>
 
 <p class="verdict">The work is not complete. No explainer page exists and nothing was published. A safety classifier stopped the writing of the first page. The system then told the model not to write that content again, also not in different words.</p>
@@ -91,6 +105,64 @@
   <li>Delete the partial build if it is not needed.</li>
   <li>Start a new session for any other request. A different request goes through the same safety checks.</li>
 </ol>
+</section>
+
+<section id="a16z" role="tabpanel" aria-labelledby="tab-a16z">
+<div class="srcbox">
+  <p><b>Source:</b> Justin Thaler, <i>What Anthropic's quantum algorithms mean for lattice-based proof systems and Jolt</i>, a16z Frontier, 11.30.26.</p>
+  <p><a href="https://a16zfrontier.com/posts/article/anthropic-quantum-lattice-jolt/">a16zfrontier.com/posts/article/anthropic-quantum-lattice-jolt/</a></p>
+  <p class="sub" style="margin:.4rem 0 0">This tab is a summary of that article. The views are the author's. The author states that he is a member of the Cryptography Incident Review Group, that he contributed to its initial assessment of Anthropic's results, and that the views in the post are his own.</p>
+</div>
+
+<h2>Purpose of the article</h2>
+<p>Most discussion of the Anthropic result is about the two NIST standards ML-KEM (key establishment) and ML-DSA (digital signatures). Thaler asks a narrower question: what the result means for lattice-based proof systems, and in particular for Jolt. Jolt is a zkVM (zero-knowledge virtual machine) whose development he has led for several years. It lets a prover show that a specified program, run on the prover's inputs, produced the claimed result.</p>
+<p>Jolt exists in two versions today: one built on elliptic curves and one built on module lattices. A third version, built on hashing, was announced together with lattice Jolt in September and is described as nearly complete. Thaler expects hash Jolt and lattice Jolt to prove at similar speeds, 5 to 10 million RISC-V cycles per second on a laptop CPU. Lattice Jolt proofs are under 100 KB; hash Jolt proofs will be several hundred KB.</p>
+
+<h2>What the attack changes</h2>
+<p>The new quantum algorithms solve versions of Module Learning With Errors (M-LWE) and Module Short Integer Solution (M-SIS). For ring dimension $n$ and module rank $k$, the article gives the running time as roughly $2^{O((k^2\log n+k^4)^2)}$. For fixed $k$, the best earlier algorithms took time roughly exponential in $n$. Thaler calls this a major asymptotic advance: raising $n$ gives far less protection against a quantum attacker than expected.</p>
+<p>ML-KEM depends on M-LWE. ML-DSA depends on M-LWE and M-SIS. Lattice Jolt depends on M-SIS only. Thaler notes that for quantum attackers the two problems are roughly equivalent, because an efficient quantum algorithm for one can be used to solve the other.</p>
+<p>For a user of lattice Jolt today, the estimate of quantum security has not changed, for two reasons. No quantum computer exists that can run the attack. And the algorithm is galactic: at the values of $n$ and $k$ used in practical schemes, it takes far longer than quantum attacks that were already known. The same holds for ML-KEM and ML-DSA.</p>
+<p>Thaler counts two parts of the release as good news. Anthropic reported no better classical attack on mainstream lattice cryptosystems, which raises his confidence in the classical security of lattice Jolt. And the companion papers give stronger hardness reductions for SIS and LWE, the unstructured counterparts of M-SIS and M-LWE. He counts the new attack as bad news for the long-term post-quantum security of module-lattice schemes, lattice Jolt included.</p>
+
+<h2>Structure is a parameter, not a switch</h2>
+<p>Thaler describes lattice structure as a spectrum. A lower ring dimension $n$ and a higher module rank $k$ move a scheme toward the unstructured case $n=1$. More structure usually makes lattice Jolt faster, and it also gives the attack more to exploit.</p>
+<p>He gives a worked example. Suppose later work brings the attack down to $n^{2k}$ quantum operations, which is polynomial time for every fixed $k$. Take $n=64$, a ring dimension lattice Jolt already uses, and parameters that force the attacker to work at rank $k=12$. Then the attack costs $64^{24}=2^{144}$ quantum operations. On this example, an improvement of that size would still let lattice Jolt keep the structure that makes it fast and keeps its proofs small, without a move to $n=1$.</p>
+
+<h2>No harvest-now, decrypt-later risk for Jolt</h2>
+<p>For ML-KEM, an attacker can record a key exchange and the encrypted traffic today, then recover the key later if a practical quantum attack and a large enough quantum computer appear. This matters now for messages that must stay private for years, and Thaler says it is why NIST should move quickly to offer an unstructured-lattice option for key establishment.</p>
+<p>The coming zero-knowledge version of lattice Jolt has no equivalent risk. It will give statistical zero knowledge: a party with unlimited computing power who stores a proof learns essentially nothing about the private data beyond what the public claim reveals. That guarantee holds even if M-SIS is broken decades later. Curve-based Jolt in zero-knowledge mode gives the same protection.</p>
+
+<h2>Comparison with ML-DSA</h2>
+<p>Thaler puts the post-quantum soundness of lattice Jolt in the same broad category as the security of ML-DSA. Both depend on M-SIS, and both generate challenges by hashing (Fiat-Shamir). ML-DSA also depends on M-LWE and uses a stronger variant of M-SIS than lattice Jolt. If M-SIS survives further cryptanalysis and ML-DSA stays trusted for signatures, lattice Jolt should be trusted for post-quantum SNARKs.</p>
+<p>An M-SIS attack strong enough to make people drop ML-DSA would also worry him about lattice Jolt. He lists three differences that favour Jolt in that case:</p>
+<ol>
+  <li>Lattice Jolt can change its parameters toward the unstructured case. For ML-DSA the same change means a revision of a standard.</li>
+  <li>ML-DSA has a signing key, protected by M-LWE, whose recovery allows forgery, and keys held in hardware wallets or security modules cannot move to new parameters until the device supports them. A SNARK such as lattice Jolt has no secret key to recover and no signing hardware to upgrade.</li>
+  <li>A break of M-SIS invalidates Jolt's security proof but does not directly give an attack. An attacker must still turn a short lattice relation into a convincing Jolt proof of a false statement, and Thaler says it is not clear how to do that.</li>
+</ol>
+
+<h2>Managing cryptographic uncertainty</h2>
+<p>If the result makes hashes look safer, why keep lattice Jolt when hash Jolt is nearly ready? Smaller proofs are one reason. The main reason Thaler gives is agility: any system used for decades will need its cryptography revised, and under cryptanalytic uncertainty, conservatism means agility and defence in depth. Hash-based cryptography is also open to AI-assisted cryptanalysis. He cites a recent faster classical attack, by Falko Strenzke with substantial contributions from Claude, on the SHA-256 versions of LMS and XMSS, two NIST-standardized hash-based signature schemes. The attack is impractical, but it cuts the claimed classical security by up to 100 bits, and no SHA-2 parameter set remains at even 192 bits.</p>
+<p>Jolt's flexibility comes from its core, a polynomial interactive oracle proof (PIOP), which tells the verifier how to check a program's execution given access to certain polynomials. Any polynomial commitment scheme (PCS) can supply those polynomials and their values at the verifier's points. The move from curves to lattices replaced the curve-based PCS Dory with the lattice-based PCS Akita. The larger change for hash Jolt is moving the arithmetic from prime fields to binary fields, which Thaler and Srinath Setty anticipated two years ago when they designed Jolt's memory-checking arguments, Twist and Shout, and worked out their costs over binary fields with hash-based PCSes.</p>
+<p>When hash Jolt ships, a user can prove program execution in Jolt with curves, lattices or hashes, and Thaler recommends using all three at once for defence in depth.</p>
+</section>
 </main>
+<script>
+  (function () {
+    var ids = ['status', 'a16z'];
+    function show() {
+      var cur = location.hash.slice(1);
+      if (ids.indexOf(cur) < 0) cur = 'status';
+      ids.forEach(function (id) {
+        document.getElementById(id).hidden = id !== cur;
+        document.getElementById('tab-' + id).setAttribute('aria-selected', id === cur ? 'true' : 'false');
+      });
+    }
+    window.addEventListener('hashchange', function () { show(); window.scrollTo(0, 0); });
+    show();
+  })();
+</script>
+<script>window.MathJax = { tex: { inlineMath: [['$', '$']] } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" async></script>
 </body>
 </html>

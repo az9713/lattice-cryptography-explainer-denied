@@ -42,3 +42,9 @@ A safety classifier stopped the model's response while it was writing the first 
 ![Terminal output of the session: the status reply. The "Why the work stopped" paragraph is marked with a red box.](safety_classifier.png)
 
 The [live page](https://az9713.github.io/lattice-cryptography-explainer-denied/) has the full status report.
+
+## Related article: lattice-based proof systems and Jolt
+
+**Source:** Justin Thaler, *What Anthropic's quantum algorithms mean for lattice-based proof systems and Jolt*, a16z Frontier, 11.30.26: [a16zfrontier.com/posts/article/anthropic-quantum-lattice-jolt/](https://a16zfrontier.com/posts/article/anthropic-quantum-lattice-jolt/)
+
+The second tab of the live page, [a16z article](https://az9713.github.io/lattice-cryptography-explainer-denied/#a16z), summarizes this article. In short: the attack is a major asymptotic advance against M-LWE and M-SIS, but it is galactic at practical parameters, so the author's estimate of lattice Jolt's quantum security has not changed. Lattice Jolt depends on M-SIS only, has no secret key to recover, and its coming zero-knowledge mode carries no harvest-now, decrypt-later risk. The author argues for agility: Jolt can run on curves, lattices or hashes, and he recommends all three at once for defence in depth. The author states that he is a member of the Cryptography Incident Review Group and that the views in the post are his own.
